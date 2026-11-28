@@ -30,7 +30,7 @@ First data scientist at a Series B dental AI startup. Built the core data marts,
 
 ### iDT Labs (2015–2018)
 
-Built an SMS payment gateway for a mobile money savings scheme in West Africa. [idtlabs.xyz](https://idtlabs.xyz)
+Built an SMS payment gateway for a mobile money savings scheme in Sierra Leone. [idtlabs.xyz](https://idtlabs.xyz)
 
 ### Code for Africa (2015–2018)
 
