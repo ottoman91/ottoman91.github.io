@@ -18,7 +18,7 @@ I'm a Staff Data Scientist at [Intuit](https://www.intuit.com/) (prev @ [Coinbas
 
 ### Intuit (2023–now)
 
-Measurement, forecasting and causal inference models for TurboTax retention. Now building observability and causal measurement for Intuit's Virtual Expert Platform, which connects customers with 30,000 tax and accounting experts. [intuit.com](https://www.intuit.com/)
+Built measurement, forecasting and causal inference models for TurboTax retention. Now building observability and causal measurement for Intuit's Virtual Expert Platform, which connects customers with 30,000 tax and accounting experts. [intuit.com](https://www.intuit.com/)
 
 ### Coinbase (2021–2022)
 
