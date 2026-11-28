@@ -30,11 +30,11 @@ First data scientist at a Series B dental AI startup. Built the core data marts,
 
 ### iDT Labs (2015–2018)
 
-Built an SMS payment gateway for a mobile money savings scheme in West Africa. [idtlabs.xyz](https://idtlabs.xyz)
+Built an SMS payment gateway for a mobile money savings scheme in Sierra Leone. [idtlabs.xyz](https://idtlabs.xyz)
 
 ### Code for Africa (2015–2018)
 
-Set up the Code for Sierra Leone chapter and served as its Country Manager, building civic tech tools for government transparency and access to water. [codeforafrica.org](https://codeforafrica.org/)
+Set up the Code for Sierra Leone chapter and served as its Country Manager, building civic tech projects across government transparency, public services and open data. [codeforafrica.org](https://codeforafrica.org/)
 
 ---
 Web page: https://www.usmankhaliq.com/
