@@ -37,6 +37,7 @@
 
 ## Essays
 
+- [Backburner Apps](https://www.usmankhaliq.com/writing/backburner-apps.html.md): Dec 2026
 - [Notes on Foundational Large Language Models and Text Generation](https://www.usmankhaliq.com/writing/notes-on-foundational-large-language-models-and-text-generat.html.md): Nov 2024
 - [Notes on Intro to Large Language Models (Andrej Karpathy)](https://www.usmankhaliq.com/writing/notes-on-intro-to-large-language-models-andrej-karpathy.html.md): Nov 2024
 - [Enforcing HTTPS on GitHub Pages via an external domain](https://www.usmankhaliq.com/writing/enforcing-https-on-github-pages-via-an-external-domain.html.md): Nov 2023
