@@ -19,5 +19,9 @@ Some essays and third-party pictures have their own terms, listed below.
 - [What It Takes To Launch A Nationwide Open Data Initiative](https://www.usmankhaliq.com/writing/what-it-takes-to-launch-a-nationwide-open-data-initiative.html.md), co-written with Salton Massally: [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)
 - Pictures credited to someone else belong to their owners.
 
+## Privacy
+
+This site uses [GoatCounter](https://www.goatcounter.com), an open source analytics tool, so I can see which pages people read and how they find the site. It sets no cookies and does not track you across websites. When you open a page, it records the page's address, the site that linked you here (if any), your browser, operating system and screen size, and an approximate location worked out from a shortened version of your IP address, which is never stored in full. Nothing it collects can identify you, and the data is not shared with or sold to anyone. Content blockers will stop it from recording anything at all.
+
 ---
 Web page: https://www.usmankhaliq.com/license.html
