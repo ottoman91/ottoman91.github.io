@@ -238,11 +238,11 @@ I am currently using the following models, which are orchestrated through OpenCl
 
 **GLM 5.3** is the workhorse that handles everything day to day. The agent also checks in every hour through a heartbeat, which runs on a lighter model, **GLM 5.3 Flash**.
 
-For more complicated tasks, the agent orchestrates the work to other models. Coding and setup work goes to **Claude Code**, and I switch over to **Kimi K3** for problems that need more thinking. If GLM 5.3 is unavailable, the agent falls back to **DeepSeek V4 Pro**, and then to **DeepSeek V4.1 Flash**. For transcription, I use [**Handy**](https://handy.computer), an open source speech-to-text tool.
+For more complicated tasks, the agent orchestrates the work to other models. Coding and setup work goes to **Claude Code**, and I switch over to **Claude Sonnet 5.6** for problems that need more thinking. If GLM 5.3 is unavailable, the agent falls back to **DeepSeek V4.1 Flash**, and then to **Gemini 3.5 Flash**. For transcription, I use [**Handy**](https://handy.computer), an open source speech-to-text tool.
 
 ## How I chose the models
 
-I evaluated which models to choose based on the common tasks that I needed to perform with my agent. I created these tasks using Claude Code, and the table below shows each task, the prompt that I used and what the model was being tested on.
+I evaluated which models to choose based on the common tasks that I needed to perform with my agent. I created these tasks using Claude Code, and the table below shows each task, the prompt that I used and what the model was being tested on. I have since rerun the same five tasks against the newer models that have come out.
 
 ### The tasks
 
@@ -256,23 +256,28 @@ I evaluated which models to choose based on the common tasks that I needed to pe
 
 ### How I scored them
 
-Each model was evaluated on a score out of five. A model got one point if it completed a task fully, and half a point (0.5) if it only completed it partly.
+Each task was scored out of five, for a maximum of 25 across the five tasks. A model got full points if it completed a task fully, and partial credit if it only completed it partly.
 
 For some of this evaluation of how well a model completed a task, I used something similar to an LLM-as-a-judge model. I then went through the logs on Claude Code to make sure that the results were in line with what I was expecting.
 
 ### Results
 
-| model | score | cost per task |
+| model | score | cost for all five tasks |
 | --- | --- | --- |
-| GLM 5.3 (my everyday model) | 5 / 5 (5 ÷ 5 = 100%) | $0.015 (× 5 = $0.075) (1.0× GLM) |
-| DeepSeek V4 Pro (first fallback) | 5 / 5 (5 ÷ 5 = 100%) | $0.014 (× 5 = $0.070) (0.9× GLM) |
-| Kimi K3 (used when needed) | 5 / 5 (5 ÷ 5 = 100%) | $0.071 (× 5 = $0.355) (4.7× GLM) |
-| DeepSeek V4.1 Flash (second fallback, cheapest) | 4.5 / 5 (4.5 ÷ 5 = 90%) | $0.004 (× 5 = $0.020) (0.3× GLM) |
-| DeepSeek V3 (older) (dropped) | 2.5 / 5 (2.5 ÷ 5 = 50%) | $0.011 (× 5 = $0.055) (0.7× GLM) |
+| GLM 5.3 (my everyday model) | 25 / 25 (25 ÷ 25 = 100%) | $0.02 (1.0× GLM) |
+| DeepSeek V4.1 Flash (first fallback, cheapest) | 24.5 / 25 (24.5 ÷ 25 = 98%) | $0.01 (0.5× GLM) |
+| Gemini 3.5 Flash (second fallback) | 24.5 / 25 (24.5 ÷ 25 = 98%) | $0.69 (34.5× GLM) |
+| Claude Sonnet 5.6 (used when needed) | 25 / 25 (25 ÷ 25 = 100%) | $0.09 (4.5× GLM) |
+| Claude Haiku 5.5 | 24 / 25 (24 ÷ 25 = 96%) | $0.02 (1.0× GLM) |
+| Claude Opus 5.6 | 25 / 25 (25 ÷ 25 = 100%) | $0.15 (7.5× GLM) |
+| Kimi K3.1 Pro | 24 / 25 (24 ÷ 25 = 96%) | $0.13 (6.5× GLM) |
+| GLM 5.4 (skipped) | 24.5 / 25 (24.5 ÷ 25 = 98%) | $0.22 (11.0× GLM) |
+| DeepSeek V4 Pro (dropped) | 19.5 / 25 (19.5 ÷ 25 = 78%) | $0.20 (10.0× GLM) |
+| GPT 5.4 (dropped) | 19 / 25 (19 ÷ 25 = 76%) | $0.75 (37.5× GLM) |
 
-GLM 5.3 and DeepSeek V4 Pro both passed all five tasks at roughly the same cost. I went with GLM 5.3 as the main model since more of its providers offer zero data retention, and I kept DeepSeek V4 Pro as the first fallback given that it comes from a different vendor.
+GLM 5.3 passed everything again, so it stays my main model since more of its providers offer zero data retention. Claude Sonnet 5.6 and Claude Opus 5.6 also scored perfectly, and Sonnet 5.6 is now what I switch to for problems that need more thinking. DeepSeek V4 Pro, my old first fallback, got stuck in a loop on the web research task this time, so I dropped it from the lineup.
 
-Kimi K3 also passed all five, but it costs about five times as much, so I only use it when I need to. The older DeepSeek V3 gave outdated answers on the web research task but surprisingly failed on the file edit.
+The fallbacks are now DeepSeek V4.1 Flash, the cheapest model I tested, and then Gemini 3.5 Flash, which answers well but reads a lot to get there. GPT 5.4 timed out twice on the recall task, and GLM 5.4 matched GLM 5.3 at about ten times the price, so I passed on both.
 
 ## Remote access
 
@@ -286,8 +291,6 @@ I designed the setup so that I have a way to restore my agent in case the hardwa
 2. **Encrypted**: every night, on the Mac mini
 3. **Private GitHub**: only the locked copy
 4. **Another agent**: opens it with my key
-
-I have actually been able to test this out recently. I am currently in Pakistan, and my wife accidentally unplugged my Mac mini before leaving. I have been able to restore it on my laptop and work off it.
 
 ---
 Web page: https://www.usmankhaliq.com/ai-setup.html

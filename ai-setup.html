@@ -37,12 +37,12 @@
       <div class="setup__text">
         <p>I am currently using the following models, which are orchestrated through OpenClaw and OpenRouter.</p>
         <p><strong>GLM 5.3</strong> is the workhorse that handles everything day to day. The agent also checks in every hour through a heartbeat, which runs on a lighter model, <strong>GLM 5.3 Flash</strong>.</p>
-        <p>For more complicated tasks, the agent orchestrates the work to other models. Coding and setup work goes to <strong>Claude Code</strong>, and I switch over to <strong>Kimi K3</strong> for problems that need more thinking. If GLM 5.3 is unavailable, the agent falls back to <strong>DeepSeek V4 Pro</strong>, and then to <strong>DeepSeek V4.1 Flash</strong>. For transcription, I use <a href="https://handy.computer" target="_blank" rel="noopener noreferrer"><strong>Handy</strong></a>, an open source speech-to-text tool.</p>
+        <p>For more complicated tasks, the agent orchestrates the work to other models. Coding and setup work goes to <strong>Claude Code</strong>, and I switch over to <strong>Claude Sonnet 5.6</strong> for problems that need more thinking. If GLM 5.3 is unavailable, the agent falls back to <strong>DeepSeek V4.1 Flash</strong>, and then to <strong>Gemini 3.5 Flash</strong>. For transcription, I use <a href="https://handy.computer" target="_blank" rel="noopener noreferrer"><strong>Handy</strong></a>, an open source speech-to-text tool.</p>
       </div>
 
       <h2>How I chose the models</h2>
       <div class="setup__text">
-        <p>I evaluated which models to choose based on the common tasks that I needed to perform with my agent. I created these tasks using Claude Code, and the table below shows each task, the prompt that I used and what the model was being tested on.</p>
+        <p>I evaluated which models to choose based on the common tasks that I needed to perform with my agent. I created these tasks using Claude Code, and the table below shows each task, the prompt that I used and what the model was being tested on. I have since rerun the same five tasks against the newer models that have come out.</p>
       </div>
 
       <h3>The tasks</h3>
@@ -59,25 +59,30 @@
 
       <h3>How I scored them</h3>
       <div class="setup__text">
-        <p>Each model was evaluated on a score out of five. A model got one point if it completed a task fully, and half a point (0.5) if it only completed it partly.</p>
+        <p>Each task was scored out of five, for a maximum of 25 across the five tasks. A model got full points if it completed a task fully, and partial credit if it only completed it partly.</p>
         <p>For some of this evaluation of how well a model completed a task, I used something similar to an LLM-as-a-judge model. I then went through the logs on Claude Code to make sure that the results were in line with what I was expecting.</p>
       </div>
 
       <h3>Results</h3>
       <table class="results">
-        <thead><tr><th scope="col">model</th><th scope="col">score</th><th scope="col">cost per task</th></tr></thead>
+        <thead><tr><th scope="col">model</th><th scope="col">score</th><th scope="col">cost for all five tasks</th></tr></thead>
         <tbody>
-          <tr><th scope="row">GLM 5.3<small>my everyday model</small></th><td><span class="bar5" style="--v:1" aria-hidden="true"></span>5 / 5<small>5 ÷ 5 = 100%</small></td><td>$0.015<small>× 5 = $0.075</small><small>1.0× GLM</small></td></tr>
-          <tr><th scope="row">DeepSeek V4 Pro<small>first fallback</small></th><td><span class="bar5" style="--v:1" aria-hidden="true"></span>5 / 5<small>5 ÷ 5 = 100%</small></td><td>$0.014<small>× 5 = $0.070</small><small>0.9× GLM</small></td></tr>
-          <tr><th scope="row">Kimi K3<small>used when needed</small></th><td><span class="bar5" style="--v:1" aria-hidden="true"></span>5 / 5<small>5 ÷ 5 = 100%</small></td><td>$0.071<small>× 5 = $0.355</small><small>4.7× GLM</small></td></tr>
-          <tr><th scope="row">DeepSeek V4.1 Flash<small>second fallback, cheapest</small></th><td><span class="bar5" style="--v:0.9" aria-hidden="true"></span>4.5 / 5<small>4.5 ÷ 5 = 90%</small></td><td>$0.004<small>× 5 = $0.020</small><small>0.3× GLM</small></td></tr>
-          <tr><th scope="row">DeepSeek V3 (older)<small>dropped</small></th><td><span class="bar5" style="--v:0.5" aria-hidden="true"></span>2.5 / 5<small>2.5 ÷ 5 = 50%</small></td><td>$0.011<small>× 5 = $0.055</small><small>0.7× GLM</small></td></tr>
+          <tr><th scope="row">GLM 5.3<small>my everyday model</small></th><td><span class="bar5" style="--v:1" aria-hidden="true"></span>25 / 25<small>25 ÷ 25 = 100%</small></td><td>$0.02<small>1.0× GLM</small></td></tr>
+          <tr><th scope="row">DeepSeek V4.1 Flash<small>first fallback, cheapest</small></th><td><span class="bar5" style="--v:0.98" aria-hidden="true"></span>24.5 / 25<small>24.5 ÷ 25 = 98%</small></td><td>$0.01<small>0.5× GLM</small></td></tr>
+          <tr><th scope="row">Gemini 3.5 Flash<small>second fallback</small></th><td><span class="bar5" style="--v:0.98" aria-hidden="true"></span>24.5 / 25<small>24.5 ÷ 25 = 98%</small></td><td>$0.69<small>34.5× GLM</small></td></tr>
+          <tr><th scope="row">Claude Sonnet 5.6<small>used when needed</small></th><td><span class="bar5" style="--v:1" aria-hidden="true"></span>25 / 25<small>25 ÷ 25 = 100%</small></td><td>$0.09<small>4.5× GLM</small></td></tr>
+          <tr><th scope="row">Claude Haiku 5.5</th><td><span class="bar5" style="--v:0.96" aria-hidden="true"></span>24 / 25<small>24 ÷ 25 = 96%</small></td><td>$0.02<small>1.0× GLM</small></td></tr>
+          <tr><th scope="row">Claude Opus 5.6</th><td><span class="bar5" style="--v:1" aria-hidden="true"></span>25 / 25<small>25 ÷ 25 = 100%</small></td><td>$0.15<small>7.5× GLM</small></td></tr>
+          <tr><th scope="row">Kimi K3.1 Pro</th><td><span class="bar5" style="--v:0.96" aria-hidden="true"></span>24 / 25<small>24 ÷ 25 = 96%</small></td><td>$0.13<small>6.5× GLM</small></td></tr>
+          <tr><th scope="row">GLM 5.4<small>skipped</small></th><td><span class="bar5" style="--v:0.98" aria-hidden="true"></span>24.5 / 25<small>24.5 ÷ 25 = 98%</small></td><td>$0.22<small>11.0× GLM</small></td></tr>
+          <tr><th scope="row">DeepSeek V4 Pro<small>dropped</small></th><td><span class="bar5" style="--v:0.78" aria-hidden="true"></span>19.5 / 25<small>19.5 ÷ 25 = 78%</small></td><td>$0.20<small>10.0× GLM</small></td></tr>
+          <tr><th scope="row">GPT 5.4<small>dropped</small></th><td><span class="bar5" style="--v:0.76" aria-hidden="true"></span>19 / 25<small>19 ÷ 25 = 76%</small></td><td>$0.75<small>37.5× GLM</small></td></tr>
         </tbody>
       </table>
 
       <div class="setup__text">
-        <p>GLM 5.3 and DeepSeek V4 Pro both passed all five tasks at roughly the same cost. I went with GLM 5.3 as the main model since more of its providers offer zero data retention, and I kept DeepSeek V4 Pro as the first fallback given that it comes from a different vendor.</p>
-        <p>Kimi K3 also passed all five, but it costs about five times as much, so I only use it when I need to. The older DeepSeek V3 gave outdated answers on the web research task but surprisingly failed on the file edit.</p>
+        <p>GLM 5.3 passed everything again, so it stays my main model since more of its providers offer zero data retention. Claude Sonnet 5.6 and Claude Opus 5.6 also scored perfectly, and Sonnet 5.6 is now what I switch to for problems that need more thinking. DeepSeek V4 Pro, my old first fallback, got stuck in a loop on the web research task this time, so I dropped it from the lineup.</p>
+        <p>The fallbacks are now DeepSeek V4.1 Flash, the cheapest model I tested, and then Gemini 3.5 Flash, which answers well but reads a lot to get there. GPT 5.4 timed out twice on the recall task, and GLM 5.4 matched GLM 5.3 at about ten times the price, so I passed on both.</p>
       </div>
 
       <h2>Remote access</h2>
@@ -95,9 +100,6 @@
         <li><svg class="ico" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18h10.5a4 4 0 0 0 .5-8 6 6 0 0 0-11.6 1.2A3.5 3.5 0 0 0 7 18z"/></svg><strong>Private GitHub</strong><span>only the locked copy</span></li>
         <li><svg class="ico" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9.5 13h.01M14.5 13h.01M9.5 16h5M2.5 13v2M21.5 13v2"/></svg><strong>Another agent</strong><span>opens it with my key</span></li>
       </ol>
-      <div class="setup__text">
-        <p>I have actually been able to test this out recently. I am currently in Pakistan, and my wife accidentally unplugged my Mac mini before leaving. I have been able to restore it on my laptop and work off it.</p>
-      </div>
     </article>
   </main>
 
